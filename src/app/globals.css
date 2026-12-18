@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #fffbf4;
+    color: #1d1714;
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+      "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+}
+
+.font-festive {
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+.postal-borde {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #c81e2b 0px,
+    #c81e2b 12px,
+    #fffbf4 12px,
+    #fffbf4 20px,
+    #0f6b46 20px,
+    #0f6b46 32px,
+    #f3c85a 32px,
+    #f3c85a 36px,
+    #fffbf4 36px,
+    #fffbf4 44px
+  );
+}
+
+.postal-sello {
+  background-image:
+    radial-gradient(circle at 8px 0, #fffdf9 4.5px, transparent 5px),
+    radial-gradient(circle at 8px 100%, #fffdf9 4.5px, transparent 5px),
+    radial-gradient(circle at 0 8px, #fffdf9 4.5px, transparent 5px),
+    radial-gradient(circle at 100% 8px, #fffdf9 4.5px, transparent 5px),
+    repeating-linear-gradient(
+      -45deg,
+      #c81e2b 0px,
+      #c81e2b 12px,
+      #fffbf4 12px,
+      #fffbf4 20px,
+      #0f6b46 20px,
+      #0f6b46 32px,
+      #f3c85a 32px,
+      #f3c85a 36px,
+      #fffbf4 36px,
+      #fffbf4 44px
+    );
+  background-size:
+    16px 10px,
+    16px 10px,
+    10px 16px,
+    10px 16px,
+    auto;
+  background-position:
+    top left,
+    bottom left,
+    top left,
+    top right,
+    0 0;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+}
+
+.nieve-capa {
+  contain: layout style paint;
+}
+
+.nieve-copo {
+  position: absolute;
+  top: -16px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(212, 155, 26, 0.25) 65%,
+    transparent 100%
+  );
+  animation-name: nieve-caer;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@keyframes nieve-caer {
+  0% {
+    transform: translate3d(0, -16px, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--nieve-opacity, 0.65);
+  }
+  90% {
+    opacity: var(--nieve-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--nieve-drift, 24px), 105vh, 0);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nieve-capa {
+    display: none;
+  }
+
+  .nieve-copo {
+    animation: none;
+  }
+}
